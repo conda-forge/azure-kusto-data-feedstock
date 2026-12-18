@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: azure-kusto-data
-  version: "6.0.6"
+  version: "7.0.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
-  sha256: 225321b9d3e9c56f0b46bda6182ffd6cf0e38d721d8ef6638d9a4b2b28fee4e5
+  sha256: 1a2451c431b12e0806c3313000de642796cfca7d8023207ccff982bd0ebe72bc
 
 build:
   number: 0
@@ -25,7 +25,10 @@ requirements:
   run:
     - python >=${{ python_min }}
     - python-dateutil >=2.9.0
-    - requests >=2.32.4
+    - requests >=2.33.0
+    - certifi >=2026.10.19
+    - urllib3 >=2.8.1
+    - cryptography >=48.0.1
     - azure-identity >=1.25.3,<2
     - msal >=1.35.1,<2
     - ijson >=3.4.0,<3.7.0
